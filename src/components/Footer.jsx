@@ -18,7 +18,7 @@ export function Footer() {
         </Link>
       </div>
       <div className="footer-bottom">
-        <span>&copy; {new Date().getFullYear()} BRITECH Technologies. Built by Brian.</span>
+        <span>&copy; {new Date().getFullYear()} BRITECH Technologies. Built by Brian Inyanya.</span>
         <span>INNOVATION &middot; DEVELOPMENT &middot; CONNECTIVITY</span>
         <Link to="/admin" className="footer-admin-link">Admin</Link>
         <a href={buildWhatsappUrl("Hello BRITECH Technologies, I would like to discuss a project.")} target="_blank" rel="noreferrer">

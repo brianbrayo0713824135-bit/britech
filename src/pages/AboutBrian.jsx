@@ -3,21 +3,21 @@ import { ArrowUpRight } from "lucide-react";
 import { PageHero, PageSection, IncludeList, CtaBanner } from "../components/Page";
 import { pageJsonLd, useMeta } from "../lib/meta";
 
-const title = "About Brian | Founder of BRITECH Technologies";
+const title = "Brian Inyanya | Founder of BRITECH Technologies";
 const description =
-  "Brian is the founder of BRITECH Technologies. Learn how he approaches web design, development, software, automation and networking projects in Kenya.";
+  "Brian Inyanya is the founder of BRITECH Technologies. Learn how he approaches web design, development, software, automation and networking projects in Kenya.";
 const canonical = "https://britech.ispflow.co.ke/about-brian";
 
 const jsonLd = pageJsonLd({
   "@type": "AboutPage",
-  name: "About Brian",
+  name: "Brian Inyanya — Founder of BRITECH Technologies",
   url: canonical,
   description,
   breadcrumb: {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://britech.ispflow.co.ke/" },
-      { "@type": "ListItem", position: 2, name: "About Brian", item: canonical },
+      { "@type": "ListItem", position: 2, name: "Brian Inyanya", item: canonical },
     ],
   },
 });
@@ -29,7 +29,7 @@ export default function AboutBrian() {
       <PageHero
         kicker="ABOUT THE FOUNDER"
         title="The person behind BRITECH."
-        lead="Brian is the founder of BRITECH Technologies and the person you work with from the first conversation to the final handover. The approach is simple: understand the problem, build a practical solution and make sure it works."
+        lead="Brian Inyanya is the founder of BRITECH Technologies and the person you work with from the first conversation to the final handover. The approach is simple: understand the problem, build a practical solution and make sure it works."
         primaryLabel="Start a project"
         primaryTo="/contact"
         secondaryLabel="About BRITECH"
@@ -40,7 +40,7 @@ export default function AboutBrian() {
         <div className="founder-card founder-card-inline glass-panel reveal-3d">
           <div className="founder-copy">
             <p className="founder-tagline">We Build. We Connect. We Innovate.</p>
-            <h2>Brian</h2>
+            <h2>Brian Inyanya</h2>
             <p className="founder-role">Founder &amp; Technology Developer</p>
             <p>
               I focus on building modern websites, e-commerce platforms, custom software, automation workflows
@@ -50,7 +50,7 @@ export default function AboutBrian() {
           </div>
         </div>
         <PageSection
-          title="Who Brian is"
+          title="Who Brian Inyanya is"
           intro="BRITECH Technologies is built around a straightforward working relationship: direct communication, honest advice and work that is meant to be used every day."
         >
           <div className="page-columns">

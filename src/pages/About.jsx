@@ -5,7 +5,7 @@ import { pageJsonLd, useMeta } from "../lib/meta";
 
 const title = "About BRITECH Technologies | Websites, Software & Networking in Kenya";
 const description =
-  "BRITECH Technologies is an independent technology studio built by Brian. We design and develop websites, e-commerce platforms, custom software, business automation and networking solutions in Kenya.";
+  "BRITECH Technologies is an independent technology studio built by Brian Inyanya. We design and develop websites, e-commerce platforms, custom software, business automation and networking solutions in Kenya.";
 const canonical = "https://britech.ispflow.co.ke/about";
 
 const jsonLd = pageJsonLd({
@@ -40,7 +40,7 @@ export default function About() {
         <div className="founder-card founder-card-inline glass-panel reveal-3d">
           <div className="founder-copy">
             <p className="founder-tagline">We Build. We Connect. We Innovate.</p>
-            <h2>Brian</h2>
+            <h2>Brian Inyanya</h2>
             <p className="founder-role">Founder &amp; Technology Developer</p>
             <p>
               I started BRITECH Technologies to bring creative thinking, software development, networking and
@@ -69,7 +69,7 @@ export default function About() {
             <div>
               <h3>One point of contact</h3>
               <p>
-                You work directly with Brian from first conversation to launch. That keeps decisions simple, feedback
+                You work directly with Brian Inyanya from first conversation to launch. That keeps decisions simple, feedback
                 easy to give and the process transparent. You always know what is happening, what comes next and what
                 it means for your business.
               </p>

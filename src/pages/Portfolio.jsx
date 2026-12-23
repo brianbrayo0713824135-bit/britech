@@ -72,14 +72,14 @@ export default function Portfolio() {
           <div className="founder-card founder-card-inline glass-panel reveal-3d">
             <div className="founder-copy">
               <p className="founder-tagline">Meet the Developer</p>
-              <h3>Brian</h3>
+              <h3>Brian Inyanya</h3>
               <p className="founder-role">Founder &amp; Technology Developer</p>
               <p>
                 Every project showcased below is shaped with direct hands-on involvement — from planning the
                 architecture and interface to building reliable digital experiences for real-world use.
               </p>
               <Link className="text-link" to="/about-brian">
-                About Brian <ArrowUpRight size={15} />
+                About Brian Inyanya <ArrowUpRight size={15} />
               </Link>
             </div>
           </div>

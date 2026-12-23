@@ -9,7 +9,7 @@
       name="description"
       content="BRITECH Technologies builds professional websites, e-commerce platforms, custom software, business automation and MikroTik networking solutions in Kenya."
     />
-    <meta name="author" content="Brian - BRITECH Technologies" />
+    <meta name="author" content="Brian Inyanya - BRITECH Technologies" />
     <link rel="canonical" href="https://britech.ispflow.co.ke/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
@@ -35,30 +35,35 @@
         "@graph": [
           {
             "@type": "Organization",
+            "@id": "https://britech.ispflow.co.ke/#organization",
             "name": "BRITECH Technologies",
             "url": "https://britech.ispflow.co.ke/",
             "logo": "https://britech.ispflow.co.ke/favicon.svg",
             "description": "BRITECH Technologies builds professional websites, e-commerce platforms, custom software, business automation and MikroTik networking solutions in Kenya.",
-            "founder": { "@type": "Person", "name": "Brian" },
+            "founder": { "@id": "https://britech.ispflow.co.ke/#brian-inyanya" },
             "areaServed": { "@type": "Country", "name": "Kenya" },
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "customer service",
               "telephone": "+254-181-314-971",
-              url: "https://britech.ispflow.co.ke/contact"
+              "url": "https://britech.ispflow.co.ke/contact"
             }
           },
           {
             "@type": "Person",
-            "name": "Brian",
+            "@id": "https://britech.ispflow.co.ke/#brian-inyanya",
+            "name": "Brian Inyanya",
             "jobTitle": "Founder",
-            "description": "Brian is the founder of BRITECH Technologies and builds websites, software, automation and networking solutions.",
+            "worksFor": { "@id": "https://britech.ispflow.co.ke/#organization" },
+            "description": "Brian Inyanya is the founder of BRITECH Technologies and builds websites, software, automation and networking solutions in Kenya.",
             "url": "https://britech.ispflow.co.ke/about-brian"
           },
           {
             "@type": "WebSite",
+            "@id": "https://britech.ispflow.co.ke/#website",
             "name": "BRITECH Technologies",
             "url": "https://britech.ispflow.co.ke/",
+            "publisher": { "@id": "https://britech.ispflow.co.ke/#organization" },
             "inLanguage": "en-KE"
           },
           {

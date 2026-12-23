@@ -4,12 +4,13 @@ const SITE_ORIGIN = "https://britech.ispflow.co.ke";
 
 const ORGANIZATION = {
   "@type": "Organization",
+  "@id": `${SITE_ORIGIN}/#organization`,
   name: "BRITECH Technologies",
   url: `${SITE_ORIGIN}/`,
   logo: `${SITE_ORIGIN}/favicon.svg`,
   description:
     "BRITECH Technologies builds professional websites, e-commerce platforms, custom software, business automation and MikroTik networking solutions in Kenya.",
-  founder: { "@type": "Person", name: "Brian" },
+  founder: { "@id": `${SITE_ORIGIN}/#brian-inyanya` },
   areaServed: { "@type": "Country", name: "Kenya" },
   contactPoint: {
     "@type": "ContactPoint",
@@ -21,17 +22,21 @@ const ORGANIZATION = {
 
 const PERSON = {
   "@type": "Person",
-  name: "Brian",
+  "@id": `${SITE_ORIGIN}/#brian-inyanya`,
+  name: "Brian Inyanya",
   jobTitle: "Founder",
+  worksFor: { "@id": `${SITE_ORIGIN}/#organization` },
   description:
-    "Brian is the founder of BRITECH Technologies and builds websites, software, automation and networking solutions.",
+    "Brian Inyanya is the founder of BRITECH Technologies and builds websites, software, automation and networking solutions in Kenya.",
   url: `${SITE_ORIGIN}/about-brian`,
 };
 
 const WEBSITE = {
   "@type": "WebSite",
+  "@id": `${SITE_ORIGIN}/#website`,
   name: "BRITECH Technologies",
   url: `${SITE_ORIGIN}/`,
+  publisher: { "@id": `${SITE_ORIGIN}/#organization` },
   inLanguage: "en-KE",
 };
 
@@ -85,7 +90,7 @@ export function useMeta({
   useEffect(() => {
     document.title = title;
     upsertMeta("name", "description", description);
-    upsertMeta("name", "author", "Brian - BRITECH Technologies");
+    upsertMeta("name", "author", "Brian Inyanya - BRITECH Technologies");
     upsertLink("canonical", canonical);
 
     upsertMeta("property", "og:type", type);

@@ -214,7 +214,7 @@ export default function Home() {
           </div>
           <HeroScene />
           <div className="art-label art-label-bottom">
-            <span className="tiny-dot" /> IDEAS INTO REALITY <span>EST. BY BRIAN</span>
+            <span className="tiny-dot" /> IDEAS INTO REALITY <span>EST. BY BRIAN INYANYA</span>
           </div>
           <div className="orbit orbit-one" />
           <div className="orbit orbit-two" />
@@ -233,7 +233,7 @@ export default function Home() {
           </h2>
           <div className="intro-body">
             <p>
-              I'm Brian, the person behind BRITECH Technologies. I bring together creative thinking and practical
+              I'm Brian Inyanya, the person behind BRITECH Technologies. I bring together creative thinking and practical
               technical skills to build digital solutions that solve real problems.
             </p>
             <p>
@@ -269,7 +269,7 @@ export default function Home() {
           <div className="founder-copy">
             <p className="founder-tagline">We Build. We Connect. We Innovate.</p>
             <h2>
-              Brian <span className="gradient-text">—</span>
+              Brian Inyanya <span className="gradient-text">—</span>
             </h2>
             <p className="founder-role">Founder &amp; Technology Developer</p>
             <p>
@@ -286,7 +286,7 @@ export default function Home() {
             </div>
             <div className="founder-actions">
               <Link className="button button-primary" to="/about-brian">
-                About Brian <ArrowUpRight size={17} />
+                About Brian Inyanya <ArrowUpRight size={17} />
               </Link>
               <Link className="button button-quiet" to="/portfolio">
                 Explore projects <ArrowRight size={16} />
