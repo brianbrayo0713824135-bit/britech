@@ -139,3 +139,169 @@
 .scene-fallback:before{content:"";width:56%;height:56%;border-radius:50%;background:radial-gradient(circle,rgba(131,88,237,.55),rgba(63,40,140,.15) 55%,transparent 72%);filter:blur(18px)}
 @media(max-width:850px){.scene-fallback{height:370px}}
 @media(max-width:650px){.scene-fallback{height:320px}}
+
+
+/* ===== Live 3D Ambient Background ===== */
+.live-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+.site-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Founder Photo & 3D Card ===== */
+.founder-section {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.founder-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 290px) 1fr;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: 28px;
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  background: linear-gradient(145deg, rgba(19, 17, 34, 0.88), rgba(9, 11, 22, 0.92));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), 0 0 40px rgba(131, 88, 237, 0.14);
+  backdrop-filter: blur(14px);
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.founder-card:hover {
+  transform: perspective(1000px) rotateX(1.8deg) rotateY(-2deg) translateY(-6px);
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), 0 0 55px rgba(34, 211, 238, 0.18), 0 0 30px rgba(139, 92, 246, 0.22);
+}
+
+.founder-card-inline {
+  margin-bottom: 3rem;
+}
+
+.founder-photo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.founder-photo-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #8b5cf6, #22d3ee, #c4b5fd, #8b5cf6);
+  animation: founderRingSpin 8s linear infinite;
+  opacity: 0.9;
+  filter: blur(0.5px);
+}
+
+@keyframes founderRingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.founder-photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 4px solid #09090f;
+  background: #141222;
+  transition: transform 0.45s ease;
+}
+
+.founder-card:hover .founder-photo {
+  transform: scale(1.03);
+}
+
+.founder-badge {
+  position: absolute;
+  bottom: -10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f5f3ff;
+  background: rgba(17, 15, 32, 0.94);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.founder-tagline {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #22d3ee;
+}
+
+.founder-role {
+  margin: 0.15rem 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #c4b5fd;
+}
+
+.founder-copy h2,
+.founder-copy h3 {
+  margin: 0;
+}
+
+.founder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+/* ===== Enhanced 3D Hover Tilt on Cards ===== */
+.project-card,
+.service-card {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+  transform: perspective(1000px) rotateX(2.5deg) rotateY(-2.5deg) translateY(-8px);
+}
+
+.service-card:hover {
+  transform: perspective(900px) rotateX(2deg) rotateY(2deg) translateY(-6px);
+}
+
+@media (max-width: 780px) {
+  .founder-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .founder-photo-wrap {
+    max-width: 210px;
+  }
+  .founder-actions {
+    justify-content: center;
+  }
+}

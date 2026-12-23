@@ -22,9 +22,8 @@ const jsonLd = pageJsonLd({
   },
 });
 
-useMeta({ title, description, canonical, jsonLd });
-
 export default function Branding() {
+  useMeta({ title, description, canonical, jsonLd });
   return (
     <>
       <section className="page-hero section">

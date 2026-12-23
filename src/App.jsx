@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
+import { LiveBackground } from "./components/LiveBackground";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -57,6 +58,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollManager />
+      <LiveBackground />
       <div className="site-shell">
         <Header />
         <main>

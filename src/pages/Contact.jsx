@@ -22,9 +22,8 @@ const jsonLd = pageJsonLd({
   },
 });
 
-useMeta({ title, description, canonical, jsonLd });
-
 export default function Contact() {
+  useMeta({ title, description, canonical, jsonLd });
   return (
     <>
       <PageHero

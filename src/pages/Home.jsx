@@ -263,6 +263,44 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="founder-section section" id="founder">
+        <div className="section-kicker">MEET THE FOUNDER</div>
+        <div className="founder-card">
+          <div className="founder-photo-wrap">
+            <div className="founder-photo-ring" />
+            <img
+              src="/images/brian-founder.jpg"
+              alt="Brian — Founder and Technology Developer at BRITECH Technologies"
+              className="founder-photo"
+              loading="lazy"
+            />
+            <span className="founder-badge">
+              <span className="pulse" /> BRITECH FOUNDER
+            </span>
+          </div>
+          <div className="founder-copy">
+            <p className="founder-tagline">We Build. We Connect. We Innovate.</p>
+            <h2>
+              Brian <span className="gradient-text">—</span>
+            </h2>
+            <p className="founder-role">Founder &amp; Technology Developer</p>
+            <p>
+              I build practical, forward-thinking technology spanning web design, custom software development,
+              MikroTik networking and digital innovation. Every project is handled directly from first idea to
+              launch so businesses get clear communication and dependable results.
+            </p>
+            <div className="founder-actions">
+              <Link className="button button-primary" to="/about-brian">
+                About Brian <ArrowUpRight size={17} />
+              </Link>
+              <Link className="button button-quiet" to="/portfolio">
+                Explore projects <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="services section" id="services">
         <div className="section-head">
           <div>

@@ -22,9 +22,8 @@ const jsonLd = pageJsonLd({
   },
 });
 
-useMeta({ title, description, canonical, jsonLd });
-
 export default function About() {
+  useMeta({ title, description, canonical, jsonLd });
   return (
     <>
       <PageHero
@@ -38,6 +37,30 @@ export default function About() {
       />
 
       <div className="page-content">
+        <div className="founder-card founder-card-inline">
+          <div className="founder-photo-wrap">
+            <div className="founder-photo-ring" />
+            <img
+              src="/images/brian-founder.jpg"
+              alt="Brian — Founder and Technology Developer at BRITECH Technologies"
+              className="founder-photo"
+              loading="lazy"
+            />
+          </div>
+          <div className="founder-copy">
+            <p className="founder-tagline">We Build. We Connect. We Innovate.</p>
+            <h2>Brian</h2>
+            <p className="founder-role">Founder &amp; Technology Developer</p>
+            <p>
+              I started BRITECH Technologies to bring creative thinking, software development, networking and
+              digital innovation together under one direct working relationship. My vision is to help businesses
+              adopt technology that is reliable, clear and built to move them forward.
+            </p>
+            <Link className="text-link" to="/about-brian">
+              Read full profile <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </div>
         <PageSection
           title="Who we are"
           intro="BRITECH Technologies is built around one simple idea: technology should make work easier, not more complicated."
