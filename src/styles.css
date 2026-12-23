@@ -12,6 +12,7 @@
 @keyframes gridDrift{to{background-position:72px 72px}}
 @keyframes ambientFloat{to{transform:translate(18vw,-12vh) scale(1.2)}}
 .hero-art{perspective:1000px}
+.scene{height:440px}
 .hero-art .orbit{animation:orbitSpin 22s linear infinite}
 .hero-art .orbit-two{animation-direction:reverse;animation-duration:31s}
 @keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
