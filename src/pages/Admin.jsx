@@ -28,6 +28,19 @@ export default function Admin() {
   }
 
   useEffect(() => {
+    let meta = document.head.querySelector('meta[name="robots"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "robots");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", "noindex, nofollow");
+    return () => {
+      meta.remove();
+    };
+  }, []);
+
+  useEffect(() => {
     if (authed) loadRequests();
   }, [authed]);
 
