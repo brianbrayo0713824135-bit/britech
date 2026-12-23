@@ -19,7 +19,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { HeroScene } from "../components/Hero3D";
-import { Wizard, buildWhatsappUrl } from "../components/Wizard";
+import { Wizard, buildWhatsappUrl, WHATSAPP_DISPLAY } from "../components/Wizard";
 import { pageJsonLd, useMeta } from "../lib/meta";
 
 const services = [

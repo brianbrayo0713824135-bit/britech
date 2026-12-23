@@ -1,6 +1,16 @@
-import { Suspense, useRef } from "react";
+import { Suspense, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Float, MeshDistortMaterial } from "@react-three/drei";
+
+class SceneErrorBoundary extends React.Component {
+  state = { hasError: false };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    return this.state.hasError ? <div className="scene-fallback" /> : this.props.children;
+  }
+}
 
 function Orb() {
   const group = useRef();
@@ -37,17 +47,19 @@ function Orb() {
 export function HeroScene() {
   return (
     <div className="scene" aria-label="Animated three-dimensional violet technology sculpture">
-      <Canvas camera={{ position: [0, 0, 6.1], fov: 38 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
-        <ambientLight intensity={1.1} />
-        <directionalLight position={[4, 5, 5]} intensity={2.5} color="#d9ceff" />
-        <pointLight position={[-4, -2, 2]} intensity={18} color="#6c43ec" />
-        <pointLight position={[3, 1, -2]} intensity={8} color="#31c8ed" />
-        <Suspense fallback={null}>
-          <Orb />
-          <Environment preset="city" />
-          <ContactShadows position={[0, -2.2, 0]} opacity={0.25} scale={5} blur={2.5} />
-        </Suspense>
-      </Canvas>
+      <SceneErrorBoundary>
+        <Canvas camera={{ position: [0, 0, 6.1], fov: 38 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
+          <ambientLight intensity={1.1} />
+          <directionalLight position={[4, 5, 5]} intensity={2.5} color="#d9ceff" />
+          <pointLight position={[-4, -2, 2]} intensity={18} color="#6c43ec" />
+          <pointLight position={[3, 1, -2]} intensity={8} color="#31c8ed" />
+          <Suspense fallback={null}>
+            <Orb />
+            <Environment preset="city" />
+            <ContactShadows position={[0, -2.2, 0]} opacity={0.25} scale={5} blur={2.5} />
+          </Suspense>
+        </Canvas>
+      </SceneErrorBoundary>
       <div className="scene-glow" />
     </div>
   );
