@@ -164,7 +164,7 @@ const homeJsonLd = pageJsonLd({
   },
 });
 
-export function Home() {
+export default function Home() {
   useMeta({
     title: homeTitle,
     description: homeDescription,
