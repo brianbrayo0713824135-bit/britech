@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState } from "react";
+import React, { Suspense, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Float, MeshDistortMaterial } from "@react-three/drei";
 
