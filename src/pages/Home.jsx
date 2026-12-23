@@ -264,20 +264,8 @@ export default function Home() {
       </section>
 
       <section className="founder-section section" id="founder">
-        <div className="section-kicker">MEET THE FOUNDER</div>
-        <div className="founder-card">
-          <div className="founder-photo-wrap">
-            <div className="founder-photo-ring" />
-            <img
-              src="/images/brian-founder.jpg"
-              alt="Brian — Founder and Technology Developer at BRITECH Technologies"
-              className="founder-photo"
-              loading="lazy"
-            />
-            <span className="founder-badge">
-              <span className="pulse" /> BRITECH FOUNDER
-            </span>
-          </div>
+        <div className="section-kicker">MEET THE FOUNDER &amp; SOLUTIONS</div>
+        <div className="founder-card glass-panel reveal-3d">
           <div className="founder-copy">
             <p className="founder-tagline">We Build. We Connect. We Innovate.</p>
             <h2>
@@ -286,9 +274,16 @@ export default function Home() {
             <p className="founder-role">Founder &amp; Technology Developer</p>
             <p>
               I build practical, forward-thinking technology spanning web design, custom software development,
-              MikroTik networking and digital innovation. Every project is handled directly from first idea to
-              launch so businesses get clear communication and dependable results.
+              ERP/CRM/POS business systems, ISP billing, AI automation and MikroTik networking. Every project is
+              handled directly from first idea to launch so businesses get clear communication and dependable results.
             </p>
+            <div className="solution-pills">
+              <span>ERP &amp; Business Systems</span>
+              <span>CRM &amp; Client Portals</span>
+              <span>POS Solutions</span>
+              <span>ISP Billing &amp; Hotspot</span>
+              <span>AI Automation</span>
+            </div>
             <div className="founder-actions">
               <Link className="button button-primary" to="/about-brian">
                 About Brian <ArrowUpRight size={17} />

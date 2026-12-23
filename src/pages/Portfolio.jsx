@@ -69,16 +69,7 @@ export default function Portfolio() {
       <div className="page-content">
         <section className="page-section">
           <h2>Behind the Projects</h2>
-          <div className="founder-card founder-card-inline">
-            <div className="founder-photo-wrap">
-              <div className="founder-photo-ring" />
-              <img
-                src="/images/brian-founder.jpg"
-                alt="Brian — Founder and Technology Developer at BRITECH Technologies"
-                className="founder-photo"
-                loading="lazy"
-              />
-            </div>
+          <div className="founder-card founder-card-inline glass-panel reveal-3d">
             <div className="founder-copy">
               <p className="founder-tagline">Meet the Developer</p>
               <h3>Brian</h3>

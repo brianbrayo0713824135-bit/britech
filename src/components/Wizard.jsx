@@ -42,10 +42,29 @@ const blankForm = {
   email: "",
 };
 
+export const REQUESTS_STORAGE_KEY = "britech_service_requests";
+
+export function saveServiceRequest(entry) {
+  try {
+    const raw = localStorage.getItem(REQUESTS_STORAGE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    list.unshift({
+      id: `BR-${Date.now().toString(36).toUpperCase()}`,
+      createdAt: new Date().toISOString(),
+      status: "New",
+      ...entry,
+    });
+    localStorage.setItem(REQUESTS_STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
 export function Wizard({ id = "request-wizard" }) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(blankForm);
   const [error, setError] = useState("");
+  const [submittedRef, setSubmittedRef] = useState(null);
 
   function update(key, value) {
     setForm((current) => ({ ...current, [key]: value }));
@@ -81,7 +100,28 @@ export function Wizard({ id = "request-wizard" }) {
       setError("Please add your name and phone number before sending.");
       return;
     }
+    const refId = `BR-${Date.now().toString(36).toUpperCase()}`;
+    saveServiceRequest({
+      id: refId,
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      service: form.service,
+      budget: form.budget,
+      timeline: form.timeline,
+      description: form.description.trim(),
+      features: form.features.trim(),
+    });
+    setSubmittedRef(refId);
+    setStep(4);
     openWhatsapp();
+  }
+
+  function startNew() {
+    setForm(blankForm);
+    setSubmittedRef(null);
+    setError("");
+    setStep(1);
   }
 
   function next() {
@@ -98,16 +138,24 @@ export function Wizard({ id = "request-wizard" }) {
     setStep((current) => Math.max(current - 1, 1));
   }
 
-  const progress = (step / 3) * 100;
+  const progress = step === 4 ? 100 : (step / 3) * 100;
 
   return (
-    <form className="contact-form wizard" onSubmit={handleSubmit} aria-label="Service request wizard">
+    <form className="contact-form wizard glass-panel" onSubmit={handleSubmit} aria-label="Service request wizard">
       <div className="wizard-top">
         <div>
-          <span className="wizard-label">SERVICE REQUEST WIZARD</span>
-          <h3>{step === 1 ? "What can we build for you?" : step === 2 ? "A few project details" : "Where can we reach you?"}</h3>
+          <span className="wizard-label">{step === 4 ? "REQUEST SUMMARY" : "SERVICE REQUEST WIZARD"}</span>
+          <h3>
+            {step === 1
+              ? "What can we build for you?"
+              : step === 2
+              ? "A few project details"
+              : step === 3
+              ? "Where can we reach you?"
+              : "Your request is ready to send"}
+          </h3>
         </div>
-        <span className="wizard-count">0{step} / 03</span>
+        <span className="wizard-count">{step === 4 ? "DONE" : `0${step} / 03`}</span>
       </div>
       <div className="wizard-progress">
         <span style={{ width: `${progress}%` }} />
@@ -215,22 +263,61 @@ export function Wizard({ id = "request-wizard" }) {
         </div>
       )}
 
+      {step === 4 && (
+        <div className="wizard-step wizard-complete">
+          <div className="wizard-summary wizard-summary-full">
+            <strong>REQUEST SAVED &middot; {submittedRef}</strong>
+            <span>{form.service}</span>
+            <small>
+              {form.budget} &middot; {form.timeline}
+            </small>
+            <p>
+              <strong>From:</strong> {form.name} ({form.phone})
+              {form.email ? ` · ${form.email}` : ""}
+            </p>
+            <p>
+              <strong>What you requested:</strong> {form.description.trim() || "No description provided."}
+            </p>
+            {form.features.trim() && (
+              <p>
+                <strong>Features &amp; requirements:</strong> {form.features.trim()}
+              </p>
+            )}
+          </div>
+          <p className="wizard-hint">
+            WhatsApp has been opened with your complete request pre-filled. Simply review the message and press{" "}
+            <strong>Send</strong> in WhatsApp so Brian can respond immediately.
+          </p>
+        </div>
+      )}
+
       {error && <p className="wizard-error" role="alert">{error}</p>}
 
       <div className="wizard-actions">
-        {step > 1 && (
+        {step > 1 && step < 4 && (
           <button type="button" className="button button-quiet wizard-back" onClick={back}>
             Back
           </button>
         )}
-        {step < 3 ? (
+        {step < 3 && (
           <button type="button" className="button button-primary submit-button" onClick={next}>
             Continue <ArrowUpRight size={17} />
           </button>
-        ) : (
+        )}
+        {step === 3 && (
           <button type="submit" className="button button-primary submit-button">
-            Send request on WhatsApp <MessageCircle size={17} />
+            Save &amp; Send on WhatsApp <MessageCircle size={17} />
           </button>
+        )}
+        {step === 4 && (
+          <>
+            <button type="button" className="button button-primary submit-button" onClick={openWhatsapp}>
+              Open WhatsApp &amp; Press Send <MessageCircle size={17} />
+            </button>
+            <button type="button" className="button button-quiet wizard-back" onClick={startNew}>
+              New Request
+            </button>
+          </>
         )}
       </div>
 

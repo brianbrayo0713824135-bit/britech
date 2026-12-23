@@ -37,15 +37,7 @@ export default function AboutBrian() {
       />
 
       <div className="page-content">
-        <div className="founder-card founder-card-inline">
-          <div className="founder-photo-wrap">
-            <div className="founder-photo-ring" />
-            <img
-              src="/images/brian-founder.jpg"
-              alt="Brian — Founder and Technology Developer at BRITECH Technologies"
-              className="founder-photo"
-            />
-          </div>
+        <div className="founder-card founder-card-inline glass-panel reveal-3d">
           <div className="founder-copy">
             <p className="founder-tagline">We Build. We Connect. We Innovate.</p>
             <h2>Brian</h2>
